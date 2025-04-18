@@ -1,0 +1,27 @@
+[project]
+name = "project-full-stack-ds"
+version = "0.1.0"
+description = "This project is created as part of full stack ds programe."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Common dependencies for all environments
+    "numpy==1.26.4",
+    "pandas>=2.2.3",
+]
+[project.optional-dependencies]
+formatter = [
+    # optional development dependencies
+    "black",
+    "isort",
+    "flake8",
+]
+plot = [
+    # optional visualization related dependencies
+    "matplotlib",
+    "seaborn",
+]
+test = [
+    # optional testing dependencies
+    "pytest"
+]

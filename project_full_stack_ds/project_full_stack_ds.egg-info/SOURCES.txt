@@ -1,0 +1,8 @@
+README.md
+main.py
+pyproject.toml
+project_full_stack_ds.egg-info/PKG-INFO
+project_full_stack_ds.egg-info/SOURCES.txt
+project_full_stack_ds.egg-info/dependency_links.txt
+project_full_stack_ds.egg-info/requires.txt
+project_full_stack_ds.egg-info/top_level.txt
