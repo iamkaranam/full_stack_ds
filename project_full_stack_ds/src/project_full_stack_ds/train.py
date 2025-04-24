@@ -111,3 +111,25 @@ def train_random_forest(X, y, method="RandomizedSearchCV"):
         best_model = None
 
     return best_model
+
+def train_model(config_dict):
+    input_df = pd.read_csv(config_dict['input_data_path'])
+    if config_dict['make_test_data']:
+        strat_train_set, strat_test_set = stratified_split(input_df)
+    else:
+        strat_train_set = input_df
+        strat_test_set = None
+    x_train, y_train = prepare_data(strat_train_set)
+    model = config_dict['model_name']
+    if model == 'LinearRegression':
+        train_model = train_linear_model(x_train,y_train)
+    elif model == "DecisionTree":
+        train_model = train_decision_tree_model(x_train,y_train)
+    elif model == "RandomForest":
+        method = config_dict['method']
+        if method == "GridSearchCV":
+            train_model = train_random_forest(x_train,y_train,method = 'GridSearchCV')
+        else:
+            train_model = train_random_forest(x_train,y_train)
+    
+    return train_model,strat_test_set
