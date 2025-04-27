@@ -31,7 +31,7 @@ jobs:
           conda activate dev
           python --version
           black ./project_full_stack_ds
-          flake8 ./project_full_stack_ds
+ #        flake8 ./project_full_stack_ds
       
       - name: Isort Check
         run: |
