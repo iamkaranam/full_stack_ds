@@ -40,6 +40,7 @@ jobs:
     
       - name: Run black
         run: |
+          conda activate dev
           black --check
     # - name: Run flake8
     #   run: |
