@@ -3,10 +3,10 @@ name: Conda Setup & Style Check
 on:
   push:
     branches:
-      - main  # or whichever branch you prefer
+      - "*" 
   pull_request:
     branches:
-      - main  # or whichever branch you prefer
+      - "*"
 
 jobs:
   setup-conda-env-and-style-check:
