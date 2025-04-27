@@ -23,10 +23,10 @@ jobs:
           conda config --show-sources
           conda config --show
 
-    # - name: Create Conda environment
-    #   run: |
-    #     conda env create -f env.yml
-    #     conda activate dev
+      - name: Create Conda environment
+        run: |
+          conda env create -f env_dev.yml
+          conda activate dev
     
     # - name: Verify Conda environment
     #   run: |
