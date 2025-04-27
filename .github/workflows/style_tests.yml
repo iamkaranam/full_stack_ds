@@ -29,7 +29,6 @@ jobs:
           source ~/.bashrc
           conda env create -f env_dev.yml
           conda activate dev
-          conda install -y --file env_dev.yml
     
       - name: Verify Conda environment
         run: |
