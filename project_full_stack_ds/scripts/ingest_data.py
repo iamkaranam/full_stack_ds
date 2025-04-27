@@ -8,7 +8,7 @@ import os
 def run_data_ingestion(output_file_path):
     data = load_housing_data(housing_path = output_file_path)
     os.makedirs(output_file_path,exist_ok=True)
-    logger.info(f"Saving the dataset to : {os.path.join(output_file_path,"housing.csv")} ")
+    logger.info(f"Saving the dataset to : {os.path.join(output_file_path,'housing.csv')} ")
     data.to_csv(os.path.join(output_file_path,"housing.csv"),index = False)
 
 if __name__ == "__main__":

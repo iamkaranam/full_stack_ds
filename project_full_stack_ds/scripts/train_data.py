@@ -12,7 +12,8 @@ def run_training(config_dict):
     os.makedirs(output_path,exist_ok=True)
     with open(os.path.join(output_path,f"model_{config_dict['model_name']}.pkl"), "wb") as f:
         pickle.dump(model, f)
-    logger.info(f"Model saved to - {os.path.join(output_path,f"model_{config_dict['model_name']}.pkl")}")
+    model_path = os.path.join(output_path,f"model_{config_dict['model_name']}.pkl")
+    logger.info(f"Model saved to - {model_path} ")
     if config_dict['make_test_data'] and test_set is not None and not test_set.empty:
         test_set.to_csv(os.path.join(output_path,"test_set.csv"),index = False)
         logger.info(f"Test Data Set Saved to - {os.path.join(output_path,"test_set.csv")} ")
