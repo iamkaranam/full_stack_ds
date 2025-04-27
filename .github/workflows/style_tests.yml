@@ -25,6 +25,8 @@ jobs:
 
       - name: Create Conda environment
         run: |
+          conda init bash
+          source ~/.bashrc
           conda env create -f env_dev.yml
           conda activate dev
     
