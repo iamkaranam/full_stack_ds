@@ -1,7 +1,6 @@
 from project_full_stack_ds.train import stratified_split,prepare_data,train_linear_model,train_decision_tree_model,train_random_forest
 from project_full_stack_ds.scoring import evaluate_model
 import pandas as pd
-import numpy as np
 
 
 def test_scoring():
