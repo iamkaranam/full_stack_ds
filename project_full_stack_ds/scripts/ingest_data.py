@@ -1,8 +1,8 @@
 import argparse
 from project_full_stack_ds.data_ingestion import fetch_housing_data, load_housing_data
 from project_full_stack_ds.logger import get_logging
-import os
 from project_full_stack_ds.common import str2bool
+import os
 
 
 def run_data_ingestion(output_file_path):
