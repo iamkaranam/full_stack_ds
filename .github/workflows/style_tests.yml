@@ -32,25 +32,14 @@ jobs:
           python --version
           black ./project_full_stack_ds
           flake8 ./project_full_stack_ds
+      
+      - name: Isort Check
+        run: |
+          conda init bash
+          source ~/.bashrc
+          conda env create -f env_dev.yml
+          conda activate dev
+          python --version
           isort ./project_full_stack_ds
     
-      # - name: Verify Conda environment
-      #   run: |
-      #     python --version
-    
-      # - name: Install code style dependencies
-      #   run: |
-      #     conda install flake8 black isort -c conda-forge
-    
-      # - name: Run black
-      #   run: |
-      #     conda activate dev
-      #     black --check
-    # - name: Run flake8
-    #   run: |
-    #     conda activate dev
-    #     flake8 .
-    # - name: Run isort
-    #   run: |
-    #     conda activate dev
-    #     isort .
+      
