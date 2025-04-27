@@ -29,19 +29,23 @@ jobs:
           source ~/.bashrc
           conda env create -f env_dev.yml
           conda activate dev
-    
-      - name: Verify Conda environment
-        run: |
           python --version
+          black --check
+          flake8 .
+          isort .
+    
+      # - name: Verify Conda environment
+      #   run: |
+      #     python --version
     
       # - name: Install code style dependencies
       #   run: |
       #     conda install flake8 black isort -c conda-forge
     
-      - name: Run black
-        run: |
-          conda activate dev
-          black --check
+      # - name: Run black
+      #   run: |
+      #     conda activate dev
+      #     black --check
     # - name: Run flake8
     #   run: |
     #     conda activate dev
