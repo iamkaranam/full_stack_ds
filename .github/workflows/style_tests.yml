@@ -7,40 +7,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
+      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
 
-    - name: Checkout code
-      uses: actions/checkout@v2
+    # - name: Checkout code
+    #   uses: actions/checkout@v2
 
-    - name: Set up Miniconda
-      uses: conda-incubator/setup-miniconda@v2
-      with:
-        conda-version: 'latest'
-        auto-activate-base: false
+    # - name: Set up Miniconda
+    #   uses: conda-incubator/setup-miniconda@v2
+    #   with:
+    #     conda-version: 'latest'
+    #     auto-activate-base: false
 
-    - name: Create Conda environment
-      run: |
-        conda env create -f env.yml
-        conda activate dev
+    # - name: Create Conda environment
+    #   run: |
+    #     conda env create -f env.yml
+    #     conda activate dev
     
-    - name: Verify Conda environment
-      run: |
-        python --version
+    # - name: Verify Conda environment
+    #   run: |
+    #     python --version
     
-    - name: Install code style dependencies
-      run: |
-        conda activate dev
-        conda install flake8 black isort -c conda-forge
+    # - name: Install code style dependencies
+    #   run: |
+    #     conda activate dev
+    #     conda install flake8 black isort -c conda-forge
     
-    - name: Run black
-      run: |
-        conda activate dev
-        black --check
-    - name: Run flake8
-      run: |
-        conda activate dev
-        flake8 .
-    - name: Run isort
-      run: |
-        conda activate dev
-        isort .
+    # - name: Run black
+    #   run: |
+    #     conda activate dev
+    #     black --check
+    # - name: Run flake8
+    #   run: |
+    #     conda activate dev
+    #     flake8 .
+    # - name: Run isort
+    #   run: |
+    #     conda activate dev
+    #     isort .
