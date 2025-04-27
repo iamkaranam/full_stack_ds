@@ -16,7 +16,7 @@ def run_training(config_dict):
     logger.info(f"Model saved to - {model_path} ")
     if config_dict['make_test_data'] and test_set is not None and not test_set.empty:
         test_set.to_csv(os.path.join(output_path,"test_set.csv"),index = False)
-        logger.info(f"Test Data Set Saved to - {os.path.join(output_path,"test_set.csv")} ")
+        logger.info(f'Test Data Set Saved to - {os.path.join(output_path,"test_set.csv")} ')
 
 
 
