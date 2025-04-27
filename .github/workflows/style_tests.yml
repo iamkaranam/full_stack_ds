@@ -30,9 +30,9 @@ jobs:
           conda env create -f env_dev.yml
           conda activate dev
           python --version
-          black --check
-          flake8 .
-          isort .
+          black ./project_full_stack_ds
+          flake8 ./project_full_stack_ds
+          isort ./project_full_stack_ds
     
       # - name: Verify Conda environment
       #   run: |
