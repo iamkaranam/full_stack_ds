@@ -1,15 +1,19 @@
 from project_full_stack_ds.train import stratified_split,prepare_data,train_linear_model,train_decision_tree_model,train_random_forest
 import pandas as pd
 import numpy as np
+import os
 
 # to save a sample data for the first
 from project_full_stack_ds.data_ingestion import load_housing_data
 df_sample = load_housing_data()
 df_sample = df_sample[~df_sample.total_bedrooms.isna()].sample(n=1000, random_state=42)
-df_sample.to_csv('./tests/sample_df.csv',index = False)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # This points to project-full-stack-ds/tests
+file_path = os.path.join(BASE_DIR, 'sample_df.csv')
+df_sample.to_csv(file_path,index = False)
 
 def test_stratified_split():
-    df = pd.read_csv('./tests/sample_df.csv')
+    df = pd.read_csv(file_path)
     train_df,test_df = stratified_split(df)
     assert train_df is not None
     assert len(train_df) > 0
