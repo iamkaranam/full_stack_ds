@@ -2,7 +2,7 @@ name: Conda Setup & Pytest Unit Testing
 run-name: ${{ github.actor }} is testing out Unit Testing
 on: [push]
 jobs:
-  setup-conda-env-and-style-check:
+  setup-conda-env-and-pytest-unit-testing:
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
