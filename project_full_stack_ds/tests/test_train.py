@@ -22,7 +22,7 @@ def test_stratified_split():
 
 
 def test_prepare_data():
-    df = pd.read_csv('./tests/sample_df.csv')
+    df = pd.read_csv(file_path)
     df_x,df_y = prepare_data(df)
     assert df_x is not None
     assert df_y is not None
@@ -30,19 +30,19 @@ def test_prepare_data():
     assert len(df_y) == len(df)
 
 def test_linear_model():
-    df = pd.read_csv('./tests/sample_df.csv')
+    df = pd.read_csv(file_path)
     df_x,df_y = prepare_data(df)
     model = train_linear_model(df_x,df_y)
     assert model is not None
 
 def test_decision_tree_model():
-    df = pd.read_csv('./tests/sample_df.csv')
+    df = pd.read_csv(file_path)
     df_x,df_y = prepare_data(df)
     model = train_decision_tree_model(df_x,df_y)
     assert model is not None
 
 def test_random_forest_model():
-    df = pd.read_csv('./tests/sample_df.csv')
+    df = pd.read_csv(file_path)
     df_x,df_y = prepare_data(df)
     rs_model = train_random_forest(df_x,df_y,method = 'RandomizedSearchCV')
     assert rs_model is not None
