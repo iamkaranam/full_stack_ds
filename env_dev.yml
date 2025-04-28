@@ -3,7 +3,7 @@ channels:
   - conda-forge
   - defaults
 dependencies:
-  - python=3.10  # Python version (can be any version you need)
+  - python=3.12  # Python version (can be any version you need)
   - scikit-learn
   - pandas
   - numpy
