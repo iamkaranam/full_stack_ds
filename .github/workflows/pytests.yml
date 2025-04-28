@@ -35,4 +35,4 @@ jobs:
           conda env create -f env_dev.yml
           conda activate dev
           pip install -e ./project_full_stack_ds/
-          pytest ./project_full_stack_ds/src
+          pytest ./project_full_stack_ds/
