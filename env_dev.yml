@@ -7,7 +7,7 @@ dependencies:
   - scikit-learn
   - pandas
   - numpy
-  - pip
+  - pip>=23.3
   - pip:
     - black
     - flake8
