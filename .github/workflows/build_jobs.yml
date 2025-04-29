@@ -45,3 +45,15 @@ jobs:
       - name: Display Directory Tree After Building
         run: |
           tree -L 4
+      
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: project_full_stack_ds/dist/
+        
+      - name: Upload environment file
+        uses: actions/upload-artifact@v4
+        with:
+          name: environment-yml
+          path: env_dev.yml
