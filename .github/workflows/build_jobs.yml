@@ -1,8 +1,8 @@
-name: Conda Setup & Pytest Unit Testing
+name: Conda Setup & Build Job Testing
 run-name: ${{ github.actor }} is testing out Unit Testing
 on: [push]
 jobs:
-  setup-conda-env-and-pytest-unit-testing:
+  setup-conda-env-and-build-job-testing:
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
@@ -33,5 +33,13 @@ jobs:
           sudo apt-get install tree
 
       - name: Display Directory Tree Before Building
+        run: |
+          tree -L 4
+
+      - name: Install build tool
+        run: |
+          pip install build
+
+      - name: Display Directory Tree After Building
         run: |
           tree -L 4
