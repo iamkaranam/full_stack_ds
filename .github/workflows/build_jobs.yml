@@ -39,6 +39,7 @@ jobs:
       - name: Install build tool and then build package
         run: |
           pip install build
+          cd project_full_stack_ds
           python -m build
 
       - name: Display Directory Tree After Building
