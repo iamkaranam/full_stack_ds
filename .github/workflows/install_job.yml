@@ -103,5 +103,6 @@ jobs:
       
       - name : Run Scripts
         run : |
-          sudo apt-get install tree
           tree -L 4
+          python ./project_full_stack_ds/scripts/ingest_data.py --output_path './project_full_stack_ds/scripts/sample_testing/' --save_logs_to_file false --log_level DEBUG --console_log True       
+
