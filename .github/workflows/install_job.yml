@@ -96,3 +96,7 @@ jobs:
         with:
           name: environment-yml
           path: .
+
+      - name: Install the Package
+        run : |
+          pip install dist/*.whl
