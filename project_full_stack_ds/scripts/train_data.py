@@ -4,7 +4,7 @@ import os
 import pickle
 from project_full_stack_ds.logger import get_logging
 from project_full_stack_ds.common import str2bool
-
+import mlflow
 
 def run_training(config_dict):
     model,test_set = train_model(config_dict)
@@ -14,6 +14,7 @@ def run_training(config_dict):
         pickle.dump(model, f)
     model_path = os.path.join(output_path,f"model_{config_dict['model_name']}.pkl")
     logger.info(f"Model saved to - {model_path} ")
+    mlflow.log_param("model_path",model_path)
     if config_dict['make_test_data'] and test_set is not None and not test_set.empty:
         test_set.to_csv(os.path.join(output_path,"test_set.csv"),index = False)
         logger.info(f'Test Data Set Saved to - {os.path.join(output_path,"test_set.csv")} ')
@@ -21,6 +22,14 @@ def run_training(config_dict):
 
 
 if __name__ == '__main__':
+
+    parent_id = os.environ.get("MLFLOW_PARENT_RUN_ID")
+    PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    mlflow.set_tracking_uri(f"file:{os.path.join(PROJECT_ROOT, 'mlruns')}")
+    mlflow.start_run(run_name="train", nested=True)
+    current_run_id = mlflow.active_run().info.run_id
+    mlflow.log_param("Run Id for train data script",current_run_id)
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--input_data_path",required=True,type=str,help="Path to read input data from")
     parser.add_argument("--output_model_path",required=True,type=str,help="Path to save model")
@@ -46,7 +55,11 @@ if __name__ == '__main__':
     log_file_path = os.path.join(log_dir, "train_data.log")
     logger = get_logging('train_data',log_path = log_file_path,save_logs_to_file = args.save_logs_to_file,log_level = args.log_level,console_log = args.console_log)
 
+    mlflow.log_param("Training Config",config_dict)
+
     run_training(config_dict)
+
+    mlflow.end_run()
 
 
 
