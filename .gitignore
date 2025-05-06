@@ -5,3 +5,4 @@
 *.pkl
 *.tar.gz
 *.whl
+mlruns/
