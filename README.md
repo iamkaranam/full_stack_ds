@@ -3,7 +3,7 @@
 This repository contains a modular and extensible full-stack machine learning pipeline, including data ingestion, model training, scoring, and MLflow experiment tracking.
 
 ## Project Structure
-
+<pre> <code>```
 ├── env_dev.yml
 └── project_full_stack_ds
     ├── README.md
@@ -32,7 +32,7 @@ This repository contains a modular and extensible full-stack machine learning pi
         ├── test_import.py
         ├── test_score.py
         └── test_train.py
-
+```</code> </pre>
 
 ## Getting Started
 
