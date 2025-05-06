@@ -41,7 +41,7 @@ jobs:
         run: |
           source ~/.bashrc
           conda activate dev
-          flake8 --max-line-length=120 --exclude = tests ./project_full_stack_ds
+          flake8 --max-line-length=120 --exclude = ./project_full_stack_ds/tests ./project_full_stack_ds
       
       - name: Isort Check
         run: |
