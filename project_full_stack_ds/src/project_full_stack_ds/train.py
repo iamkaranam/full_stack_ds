@@ -38,7 +38,8 @@ def add_custom_features(df):
 
 
 def prepare_data(input_df):
-    # takes the input dataframe (be it test or train) and does the following steps to prepare the data for final modelling
+    # takes the input dataframe (be it test or train) and does the following steps 
+    # to prepare the data for final modelling
     # returns training data and target data
     # 1. Drops the target column for training data (x)
     # 2. Stores the target column for y
