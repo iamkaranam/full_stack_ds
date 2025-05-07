@@ -30,16 +30,22 @@ jobs:
           conda env create -f env_dev.yml
           conda activate dev
           python --version
+                
+      - name: Black Check
+        run: |
+          source ~/.bashrc
+          conda activate dev
           black ./project_full_stack_ds
- #        flake8 ./project_full_stack_ds
+      
+      - name: Flake8 Check
+        run: |
+          source ~/.bashrc
+          conda activate dev
+          flake8 --max-line-length=120 ./project_full_stack_ds
       
       - name: Isort Check
         run: |
-          conda init bash
           source ~/.bashrc
-          conda env create -f env_dev.yml
           conda activate dev
-          python --version
           isort ./project_full_stack_ds
-    
-      
+  
