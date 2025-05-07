@@ -1,6 +1,5 @@
 from project_full_stack_ds.train import stratified_split,prepare_data,train_linear_model,train_decision_tree_model,train_random_forest
 import pandas as pd
-import numpy as np
 import os
 
 # to save a sample data for the first

@@ -16,3 +16,11 @@ def test_scoring():
     rs_model = train_random_forest(df_x,df_y,method = 'RandomizedSearchCV')
     rmse_score = evaluate_model(rs_model, df_test_x, df_test_y)
     assert rmse_score is not None
+
+    rs_model = train_linear_model(df_x,df_y)
+    rmse_score = evaluate_model(rs_model, df_test_x, df_test_y)
+    assert rmse_score is not None
+
+    rs_model = train_decision_tree_model(df_x,df_y)
+    rmse_score = evaluate_model(rs_model, df_test_x, df_test_y)
+    assert rmse_score is not None
