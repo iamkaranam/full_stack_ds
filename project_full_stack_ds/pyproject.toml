@@ -3,11 +3,12 @@ name = "project-full-stack-ds"
 version = "0.1.0"
 description = "This project is created as part of full stack ds programe."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     # Common dependencies for all environments
     "numpy==1.26.4",
     "pandas>=2.2.3",
+    "scikit-learn",
 ]
 [project.optional-dependencies]
 formatter = [
@@ -25,3 +26,27 @@ test = [
     # optional testing dependencies
     "pytest"
 ]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["project_full_stack_ds"]
+src_paths = ["src"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]  # to avoid conflicts with black

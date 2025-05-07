@@ -1,0 +1,15 @@
+name: dev
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11  # Python version (can be any version you need)
+  - scikit-learn
+  - pandas
+  - numpy
+  - pip>=23.3
+  - pip:
+    - black
+    - flake8
+    - isort
+    - pytest  # If you need testing packages

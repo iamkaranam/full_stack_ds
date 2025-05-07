@@ -1,0 +1,52 @@
+name: Conda Setup & Style Check
+run-name: ${{ github.actor }} is testing out Style Tests
+on: [push]
+jobs:
+  setup-conda-env-and-style-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
+
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          installer-url: https://github.com/conda-forge/miniforge/releases/download/4.8.3-2/Miniforge-pypy3-4.8.3-2-Linux-x86_64.sh
+          allow-softlinks: true
+          show-channel-urls: true
+          use-only-tar-bz2: true
+      - run: |
+          conda info
+          conda list
+          conda config --show-sources
+          conda config --show
+
+      - name: Create Conda environment
+        run: |
+          conda init bash
+          source ~/.bashrc
+          conda env create -f env_dev.yml
+          conda activate dev
+          python --version
+                
+      - name: Black Check
+        run: |
+          source ~/.bashrc
+          conda activate dev
+          black ./project_full_stack_ds
+      
+      - name: Flake8 Check
+        run: |
+          source ~/.bashrc
+          conda activate dev
+          flake8 --max-line-length=120 ./project_full_stack_ds
+      
+      - name: Isort Check
+        run: |
+          source ~/.bashrc
+          conda activate dev
+          isort ./project_full_stack_ds
+    
+      
