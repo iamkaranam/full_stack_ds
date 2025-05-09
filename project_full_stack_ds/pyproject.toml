@@ -8,7 +8,8 @@ dependencies = [
     # Common dependencies for all environments
     "numpy==1.26.4",
     "pandas>=2.2.3",
-    "scikit-learn"
+    "scikit-learn",
+    "mlflow"
 ]
 [project.optional-dependencies]
 formatter = [
