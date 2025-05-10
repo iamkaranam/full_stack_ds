@@ -14,4 +14,4 @@ jobs:
           password: ${{ secrets.ACR_PASSWORD }}
       - name: Build Docker Image
         run : |
-          docker build -t ${{ vars.AZURE_LOGIN_SERVER }}/project-full-stack-ds:latest ./project_full_stack_ds/.
+          docker build -t ${{ vars.AZURE_LOGIN_SERVER }}/project-full-stack-ds:latest ./project_full_stack_ds/
