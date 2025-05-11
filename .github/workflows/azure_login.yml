@@ -1,5 +1,5 @@
-name: Azure Login
-run-name: ${{ github.actor }} is testing out Azure Login
+name: Build & Push Docker to Azure
+run-name: ${{ github.actor }} is testing out Azure Login, build and push docker to azure
 on: [push]
 
 jobs:
