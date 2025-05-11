@@ -1,7 +1,6 @@
 name: Pull and Run Docker Image
 run-name: ${{ github.actor }} is testing out pulling docker image
-on: 
-  workflow_dispatch:
+on: [push]
 
 jobs:
   azure-login:
