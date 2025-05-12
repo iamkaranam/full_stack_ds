@@ -6,7 +6,7 @@ import pandas as pd
 import pickle
 from project_full_stack_ds.logger import get_logging
 from project_full_stack_ds.common import str2bool
-
+import mlflow
 
 
 def run_evaluation(config_dict):
@@ -16,8 +16,17 @@ def run_evaluation(config_dict):
         model = pickle.load(f)
     rmse = evaluate_model(model,test_x,test_y)
     logger.info(f"The root mean square error of the model is : {rmse} ")
+    mlflow.log_metric("RMSE",rmse)
+
 
 if __name__ == '__main__':
+    parent_id = os.environ.get("MLFLOW_PARENT_RUN_ID")
+    PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    mlflow.set_tracking_uri(f"file:{os.path.join(PROJECT_ROOT, 'mlruns')}")
+    mlflow.start_run(run_name="scoring", nested=True)
+    current_run_id = mlflow.active_run().info.run_id
+    mlflow.log_param("Run Id for scoring script",current_run_id)
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--input_data_path",required=True,type=str,help="Path to read input data from")
     parser.add_argument("--model_path",required=True,type=str,help="Path to read Model")
@@ -38,3 +47,5 @@ if __name__ == '__main__':
     logger = get_logging('calculate_scoring',log_path = log_file_path,save_logs_to_file = args.save_logs_to_file,log_level = args.log_level,console_log = args.console_log)
 
     run_evaluation(config_dict)
+
+    mlflow.end_run()

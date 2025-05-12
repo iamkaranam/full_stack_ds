@@ -1,0 +1,15 @@
+name: Azure Login
+run-name: ${{ github.actor }} is testing out Azure Login
+on: [push]
+
+jobs:
+  azure-login:
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Login to ACR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.AZURE_LOGIN_SERVER }}
+          username: ${{ vars.AZURE_CLIENT_ID }}
+          password: ${{ secrets.ACR_PASSWORD }}

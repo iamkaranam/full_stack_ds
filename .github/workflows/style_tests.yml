@@ -48,5 +48,4 @@ jobs:
           source ~/.bashrc
           conda activate dev
           isort ./project_full_stack_ds
-    
-      
+  

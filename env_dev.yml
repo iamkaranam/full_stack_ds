@@ -13,3 +13,4 @@ dependencies:
     - flake8
     - isort
     - pytest  # If you need testing packages
+    - mlflow

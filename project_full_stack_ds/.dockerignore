@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.swo
+*.egg-info/
+*.tar.gz
+*.whl
+dist/
+build/
+.env
+venv/
+.git/
+tests/
+README.md
+env_dev.yml
