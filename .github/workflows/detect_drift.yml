@@ -1,0 +1,19 @@
+name: Drift Detection
+run-name: ${{ github.actor }} is testing out drift detection
+on: [push]
+jobs:
+  setup-conda-env-and-pytest-unit-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
+
+      - name: Checkout code
+        uses: actions/checkout@v2
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Drift Status
+        run: echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)"
