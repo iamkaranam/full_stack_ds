@@ -30,6 +30,14 @@ jobs:
           conda env create -f env_dev.yml
           conda activate dev
           pip install -e ./project_full_stack_ds/
+      
+      - name: Install Tree
+        run: |
+          sudo apt-get install tree
+
+      - name: Display Directory Tree Before Building
+        run: |
+          tree -L 4
 
       - name: Run drift check
         run: |

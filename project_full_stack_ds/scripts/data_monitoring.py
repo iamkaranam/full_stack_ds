@@ -2,7 +2,6 @@ from project_full_stack_ds.data_monitoring import run_data_monitoring
 
 import argparse
 import os
-import pickle
 
 import mlflow
 
@@ -11,9 +10,9 @@ if __name__ == '__main__':
     parent_id = os.environ.get("MLFLOW_PARENT_RUN_ID")
     PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mlflow.set_tracking_uri(f"file:{os.path.join(PROJECT_ROOT, 'mlruns')}")
-    mlflow.start_run(run_name="train", nested=True)
+    mlflow.start_run(run_name="data_monitoring", nested=True)
     current_run_id = mlflow.active_run().info.run_id
-    mlflow.log_param("Run Id for train data script",current_run_id)
+    mlflow.log_param("Run Id for data monitoring script",current_run_id)
     
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference_data_path",required=False,type=str,help="Path to read reference data from")
