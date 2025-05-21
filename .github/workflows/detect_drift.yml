@@ -29,7 +29,7 @@ jobs:
           source ~/.bashrc
           conda env create -f env_dev.yml
           conda activate dev
-          python --version
+          pip install -e ./project_full_stack_ds/
 
       - name: Run drift check
         run: |
