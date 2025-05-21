@@ -2,7 +2,7 @@ name: Drift Detection
 run-name: ${{ github.actor }} is testing out drift detection
 on: [push]
 jobs:
-  setup-conda-env-and-pytest-unit-testing:
+  detect-drift:
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
@@ -10,10 +10,30 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v2
       
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
         with:
-          python-version: '3.11'
+          installer-url: https://github.com/conda-forge/miniforge/releases/download/4.8.3-2/Miniforge-pypy3-4.8.3-2-Linux-x86_64.sh
+          allow-softlinks: true
+          show-channel-urls: true
+          use-only-tar-bz2: true
+      - run: |
+          conda info
+          conda list
+          conda config --show-sources
+          conda config --show
+
+      - name: Create Conda environment
+        run: |
+          conda init bash
+          source ~/.bashrc
+          conda env create -f env_dev.yml
+          conda activate dev
+          python --version
+
+      - name: Run drift check
+        run: |
+          python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/test_drift_df.csv'
 
       - name: Drift Status
-        run: echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)"
+        run: echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
