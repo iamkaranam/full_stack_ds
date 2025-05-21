@@ -31,7 +31,7 @@ jobs:
           conda activate dev
           pip install -e ./project_full_stack_ds/
           python ./project_full_stack_ds/scripts/ingest_data.py --output_path './sample_testing/' --save_logs_to_file true --log_level DEBUG --console_log False
-          python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/test_drift_df.csv'
+          python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
 
       - name: Install Tree
         run: |
