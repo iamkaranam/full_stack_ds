@@ -34,7 +34,9 @@ jobs:
       #     python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
 
       - name: Drift Status
-        run: echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
+        run: |
+          echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)"
+          echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
 
   trigger-on-drift:
     needs: detect-drift
