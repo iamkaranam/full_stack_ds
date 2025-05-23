@@ -1,5 +1,5 @@
 from evidently.sdk.models import PanelMetric
-from evidently.sdk.panels import line_plot_panel,DashboardPanelPlot
+from evidently.sdk.panels import DashboardPanelPlot
 
 from evidently.ui.workspace import RemoteWorkspace
 
