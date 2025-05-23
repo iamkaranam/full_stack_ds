@@ -46,5 +46,5 @@ jobs:
     steps:
       - name: Drift Detected - Triggering downstream task
         run: |
-          echo echo "${{ needs.detect-drift.outputs.status }}"
+          echo "${{ needs.detect-drift.outputs.status }}"
           echo "Drift detected. Triggering response actions..."
