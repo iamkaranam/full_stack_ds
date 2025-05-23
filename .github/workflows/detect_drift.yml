@@ -40,8 +40,9 @@ jobs:
 
   trigger-on-drift:
     needs: detect-drift
-    if: needs.detect-drift.outputs.status == 'True'
     runs-on: ubuntu-latest
     steps:
       - name: Drift Detected - Triggering downstream task
-        run: echo "Drift detected. Triggering response actions..."
+        run: |
+          echo needs.detect-drift.outputs.status
+          echo "Drift detected. Triggering response actions..."
