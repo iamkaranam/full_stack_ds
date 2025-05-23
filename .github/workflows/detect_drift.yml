@@ -23,7 +23,7 @@ jobs:
           conda config --show-sources
           conda config --show
 
-      - name: Create Conda environment
+      - name: Run Drift Check
         run: |
           conda init bash
           source ~/.bashrc
@@ -32,18 +32,6 @@ jobs:
           pip install -e ./project_full_stack_ds/
           python ./project_full_stack_ds/scripts/ingest_data.py --output_path './sample_testing/' --save_logs_to_file true --log_level DEBUG --console_log False
           python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
-
-      - name: Install Tree
-        run: |
-          sudo apt-get install tree
-
-      - name: Display Directory Tree Before Building
-        run: |
-          tree -L 4
-
-      - name: Run drift check
-        run: |
-          python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/test_drift_df.csv'
 
       - name: Drift Status
         run: echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
