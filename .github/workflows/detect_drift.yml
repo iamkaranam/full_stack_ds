@@ -56,8 +56,8 @@ jobs:
       
       - name: Take action if drift detected
         if: env.DRIFT_STATUS == 'True'
-        run: echo "🚨 Drift detected. Taking action..."
+        run: echo "Drift detected. Taking action..."
 
       - name: Take action if no drift
         if: env.DRIFT_STATUS == 'False'
-        run: echo "✅ No drift detected. Skipping further steps."
+        run: echo "Drift not detected. No action needed."
