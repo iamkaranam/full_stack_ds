@@ -41,10 +41,10 @@ jobs:
           echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
 
   trigger-on-drift:
-    needs: detect-drift
+    needs: [detect-drift]
     runs-on: ubuntu-latest
     steps:
       - name: Drift Detected - Triggering downstream task
         run: |
-          echo "${{ needs.detect-drift.outputs.status }}"
+          echo ${{ needs.detect-drift.outputs.status }}
           echo "Drift detected. Triggering response actions..."
