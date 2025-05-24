@@ -4,8 +4,6 @@ on: [push]
 jobs:
   detect-drift:
     runs-on: ubuntu-latest
-    outputs:
-      status: ${{ steps.set-status.outputs.status }}
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
 
@@ -25,20 +23,15 @@ jobs:
           conda config --show-sources
           conda config --show
 
-      # - name: Run Drift Check
-      #   run: |
-      #     conda init bash
-      #     source ~/.bashrc
-      #     conda env create -f env_dev.yml
-      #     conda activate dev
-      #     pip install -e ./project_full_stack_ds/
-      #     python ./project_full_stack_ds/scripts/ingest_data.py --output_path './sample_testing/' --save_logs_to_file true --log_level DEBUG --console_log False
-      #     python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
-
-      - name: Drift Status
+      - name: Run Drift Check
         run: |
-          echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)"
-          echo "status=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)" >> $GITHUB_OUTPUT
+          conda init bash
+          source ~/.bashrc
+          conda env create -f env_dev.yml
+          conda activate dev
+          pip install -e ./project_full_stack_ds/
+          python ./project_full_stack_ds/scripts/ingest_data.py --output_path './sample_testing/' --save_logs_to_file true --log_level DEBUG --console_log False
+          python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
 
   trigger-on-drift:
     needs: [detect-drift]
