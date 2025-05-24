@@ -34,7 +34,7 @@ jobs:
       #     python ./project_full_stack_ds/scripts/data_monitoring.py --reference_data_path './sample_testing/housing.csv' --production_data_path './sample_testing/housing.csv'
        
       - name: Upload File
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: drift-status-artifact
           path: ./project_full_stack_ds/data_monitoring/drift_status.txt
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download File
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v4
         with:
           name: drift-status-artifact
       
