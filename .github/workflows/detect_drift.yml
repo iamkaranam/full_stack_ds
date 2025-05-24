@@ -44,7 +44,20 @@ jobs:
     needs: [detect-drift]
     runs-on: ubuntu-latest
     steps:
-      - name: Drift Detected - Triggering downstream task
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Read drift status into environment variable
+        id: read-status
         run: |
-          echo ${{ needs.detect-drift.outputs.status }}
-          echo "Drift detected. Triggering response actions..."
+          DRIFT_STATUS=$(cat ./project_full_stack_ds/data_monitoring/drift_status.txt)
+          echo "Drift Status: $DRIFT_STATUS"
+          echo "DRIFT_STATUS=$DRIFT_STATUS" >> $GITHUB_ENV
+      
+      - name: Take action if drift detected
+        if: env.DRIFT_STATUS == 'True'
+        run: echo "🚨 Drift detected. Taking action..."
+
+      - name: Take action if no drift
+        if: env.DRIFT_STATUS == 'False'
+        run: echo "✅ No drift detected. Skipping further steps."
