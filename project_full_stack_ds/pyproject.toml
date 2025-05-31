@@ -3,13 +3,14 @@ name = "project-full-stack-ds"
 version = "0.1.0"
 description = "This project is created as part of full stack ds programe."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = [
     # Common dependencies for all environments
     "numpy==1.26.4",
     "pandas>=2.2.3",
     "scikit-learn",
-    "mlflow"
+    "mlflow",
+    "evidently"
 ]
 [project.optional-dependencies]
 formatter = [

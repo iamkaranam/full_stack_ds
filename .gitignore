@@ -6,3 +6,5 @@
 *.tar.gz
 *.whl
 mlruns/
+model_monitoring.py
+test.ipynb
