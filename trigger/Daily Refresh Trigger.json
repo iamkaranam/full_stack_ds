@@ -1,0 +1,26 @@
+{
+	"name": "Daily Refresh Trigger",
+	"properties": {
+		"description": "This trigger runs the data flow every day night at 10:30PM IST",
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "copy_csv_to_sql_pipeline",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Hour",
+				"interval": 24,
+				"startTime": "2025-06-03T22:45:00",
+				"endTime": "2025-06-06T22:45:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
