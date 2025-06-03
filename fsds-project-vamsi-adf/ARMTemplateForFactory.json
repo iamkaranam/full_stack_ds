@@ -1,0 +1,375 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "fsds-project-vamsi-adf"
+		},
+		"FSDS_Blob_Storage_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'FSDS_Blob_Storage'"
+		},
+		"FSDS_SQL_Database_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'FSDS_SQL_Database'"
+		},
+		"FSDS_SQL_Database_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "housingdb-fsds-sql-server-vamsi.database.windows.net"
+		},
+		"FSDS_SQL_Database_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "fsds-project-vamsi-adf"
+		},
+		"FSDS_SQL_Database_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "fsds-admin-vamsi"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/copy_csv_to_sql_pipeline')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "this pipeline copies the data from a csv file to sql database which will be further used in the mlflow.",
+				"activities": [
+					{
+						"name": "Remove null values from total_bedrooms columns",
+						"type": "ExecuteDataFlow",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataflow": {
+								"referenceName": "dataflow1",
+								"type": "DataFlowReference",
+								"parameters": {},
+								"datasetParameters": {
+									"inputSourceData": {},
+									"sqlTableDestination": {}
+								}
+							},
+							"staging": {},
+							"compute": {
+								"coreCount": 8,
+								"computeType": "General"
+							},
+							"traceLevel": "Fine"
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": [],
+				"lastPublishTime": "2025-06-02T17:30:07Z"
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/dataflows/dataflow1')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/fsds_sql_table')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "FSDS_SQL_Database",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "AzureSqlTable",
+				"schema": [
+					{
+						"name": "longitude",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "latitude",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "housing_median_age",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "total_rooms",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "total_bedrooms",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "population",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "households",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "median_income",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "median_house_value",
+						"type": "float",
+						"precision": 15
+					},
+					{
+						"name": "ocean_proximity",
+						"type": "varchar"
+					}
+				],
+				"typeProperties": {
+					"schema": "dbo",
+					"table": "housing_data_fsds"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/FSDS_SQL_Database')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/housing_train_fsds')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "FSDS_Blob_Storage",
+					"type": "LinkedServiceReference"
+				},
+				"annotations": [],
+				"type": "DelimitedText",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobStorageLocation",
+						"fileName": "train.csv",
+						"folderPath": "datasets/housing",
+						"container": "housingpriceprediction"
+					},
+					"columnDelimiter": ",",
+					"escapeChar": "\\",
+					"firstRowAsHeader": true,
+					"quoteChar": "\""
+				},
+				"schema": [
+					{
+						"name": "longitude",
+						"type": "String"
+					},
+					{
+						"name": "latitude",
+						"type": "String"
+					},
+					{
+						"name": "housing_median_age",
+						"type": "String"
+					},
+					{
+						"name": "total_rooms",
+						"type": "String"
+					},
+					{
+						"name": "total_bedrooms",
+						"type": "String"
+					},
+					{
+						"name": "population",
+						"type": "String"
+					},
+					{
+						"name": "households",
+						"type": "String"
+					},
+					{
+						"name": "median_income",
+						"type": "String"
+					},
+					{
+						"name": "median_house_value",
+						"type": "String"
+					},
+					{
+						"name": "ocean_proximity",
+						"type": "String"
+					}
+				]
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/FSDS_Blob_Storage')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/FSDS_Blob_Storage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "This linked services connects to the blob storage with the files.",
+				"annotations": [],
+				"type": "AzureBlobStorage",
+				"typeProperties": {
+					"connectionString": "[parameters('FSDS_Blob_Storage_connectionString')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/FSDS_SQL_Database')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "This linked service connects to the sql database",
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('FSDS_SQL_Database_properties_typeProperties_server')]",
+					"database": "[parameters('FSDS_SQL_Database_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('FSDS_SQL_Database_properties_typeProperties_userName')]",
+					"password": {
+						"type": "SecureString",
+						"value": "[parameters('FSDS_SQL_Database_password')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/Daily Refresh Trigger')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "This trigger runs the data flow every day night at 11:02PM IST",
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "copy_csv_to_sql_pipeline",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Hour",
+						"interval": 24,
+						"startTime": "2025-06-04T23:02:00",
+						"endTime": "2025-06-06T22:45:00",
+						"timeZone": "India Standard Time"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/copy_csv_to_sql_pipeline')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/dataflow1')]",
+			"type": "Microsoft.DataFactory/factories/dataflows",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "MappingDataFlow",
+				"typeProperties": {
+					"sources": [
+						{
+							"dataset": {
+								"referenceName": "housing_train_fsds",
+								"type": "DatasetReference"
+							},
+							"name": "inputSourceData",
+							"description": "This step reads the input source data"
+						}
+					],
+					"sinks": [
+						{
+							"dataset": {
+								"referenceName": "fsds_sql_table",
+								"type": "DatasetReference"
+							},
+							"name": "sqlTableDestination",
+							"description": "this will save the dataset to the destination sql db"
+						}
+					],
+					"transformations": [
+						{
+							"name": "filterNulls",
+							"description": "This step removes nulls from the dataset in the column named - total_bedrooms"
+						}
+					],
+					"scriptLines": [
+						"source(output(",
+						"          longitude as string,",
+						"          latitude as string,",
+						"          housing_median_age as string,",
+						"          total_rooms as string,",
+						"          total_bedrooms as string,",
+						"          population as string,",
+						"          households as string,",
+						"          median_income as string,",
+						"          median_house_value as string,",
+						"          ocean_proximity as string",
+						"     ),",
+						"     allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     ignoreNoFilesFound: false) ~> inputSourceData",
+						"inputSourceData filter(!isNull(total_bedrooms)) ~> filterNulls",
+						"filterNulls sink(allowSchemaDrift: true,",
+						"     validateSchema: false,",
+						"     input(",
+						"          longitude as double,",
+						"          latitude as double,",
+						"          housing_median_age as double,",
+						"          total_rooms as double,",
+						"          total_bedrooms as double,",
+						"          population as double,",
+						"          households as double,",
+						"          median_income as double,",
+						"          median_house_value as double,",
+						"          ocean_proximity as string",
+						"     ),",
+						"     deletable:false,",
+						"     insertable:true,",
+						"     updateable:false,",
+						"     upsertable:false,",
+						"     recreate:true,",
+						"     format: 'table',",
+						"     skipDuplicateMapInputs: true,",
+						"     skipDuplicateMapOutputs: true,",
+						"     errorHandlingOption: 'stopOnFirstError') ~> sqlTableDestination"
+					]
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/datasets/housing_train_fsds')]",
+				"[concat(variables('factoryId'), '/datasets/fsds_sql_table')]"
+			]
+		}
+	]
+}

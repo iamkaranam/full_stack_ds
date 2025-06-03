@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "fsds-project-vamsi-adf"
+		},
+		"FSDS_Blob_Storage_connectionString": {
+			"value": ""
+		},
+		"FSDS_SQL_Database_password": {
+			"value": ""
+		},
+		"FSDS_SQL_Database_properties_typeProperties_server": {
+			"value": "housingdb-fsds-sql-server-vamsi.database.windows.net"
+		},
+		"FSDS_SQL_Database_properties_typeProperties_database": {
+			"value": "fsds-project-vamsi-adf"
+		},
+		"FSDS_SQL_Database_properties_typeProperties_userName": {
+			"value": "fsds-admin-vamsi"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
