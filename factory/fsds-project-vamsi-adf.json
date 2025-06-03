@@ -1,0 +1,9 @@
+{
+	"name": "fsds-project-vamsi-adf",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "cddcf105-86a2-4095-8cc9-054c6be6f15b",
+		"tenantId": "e714ef31-faab-41d2-9f1e-e6df4af16ab8"
+	}
+}

@@ -1,0 +1,66 @@
+{
+	"name": "housing_train_fsds",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "FSDS_Blob_Storage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "train.csv",
+				"folderPath": "datasets/housing",
+				"container": "housingpriceprediction"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "longitude",
+				"type": "String"
+			},
+			{
+				"name": "latitude",
+				"type": "String"
+			},
+			{
+				"name": "housing_median_age",
+				"type": "String"
+			},
+			{
+				"name": "total_rooms",
+				"type": "String"
+			},
+			{
+				"name": "total_bedrooms",
+				"type": "String"
+			},
+			{
+				"name": "population",
+				"type": "String"
+			},
+			{
+				"name": "households",
+				"type": "String"
+			},
+			{
+				"name": "median_income",
+				"type": "String"
+			},
+			{
+				"name": "median_house_value",
+				"type": "String"
+			},
+			{
+				"name": "ocean_proximity",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

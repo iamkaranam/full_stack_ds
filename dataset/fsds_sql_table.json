@@ -1,0 +1,67 @@
+{
+	"name": "fsds_sql_table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "FSDS_SQL_Database",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "longitude",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "latitude",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "housing_median_age",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_rooms",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "total_bedrooms",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "population",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "households",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "median_income",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "median_house_value",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "ocean_proximity",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "housing_data_fsds"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
