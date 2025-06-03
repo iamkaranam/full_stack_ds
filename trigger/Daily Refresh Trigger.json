@@ -3,7 +3,7 @@
 	"properties": {
 		"description": "This trigger runs the data flow every day night at 10:30PM IST",
 		"annotations": [],
-		"runtimeState": "Stopped",
+		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {
