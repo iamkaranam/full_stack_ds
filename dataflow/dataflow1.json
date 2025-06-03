@@ -9,8 +9,8 @@
 						"referenceName": "housing_train_fsds",
 						"type": "DatasetReference"
 					},
-					"name": "nullsremoved",
-					"description": "This step removes nulls from input data set."
+					"name": "inputSourceData",
+					"description": "This step reads the input source data"
 				}
 			],
 			"sinks": [
@@ -19,14 +19,14 @@
 						"referenceName": "fsds_sql_table",
 						"type": "DatasetReference"
 					},
-					"name": "destination",
+					"name": "sqlTableDestination",
 					"description": "this will save the dataset to the destination sql db"
 				}
 			],
 			"transformations": [
 				{
-					"name": "filternulls",
-					"description": "This step removes nulls from the dataset"
+					"name": "filterNulls",
+					"description": "This step removes nulls from the dataset in the column named - total_bedrooms"
 				}
 			],
 			"scriptLines": [
@@ -44,9 +44,9 @@
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> nullsremoved",
-				"nullsremoved filter(!isNull(total_bedrooms)) ~> filternulls",
-				"filternulls sink(allowSchemaDrift: true,",
+				"     ignoreNoFilesFound: false) ~> inputSourceData",
+				"inputSourceData filter(!isNull(total_bedrooms)) ~> filterNulls",
+				"filterNulls sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          longitude as double,",
@@ -68,7 +68,7 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> destination"
+				"     errorHandlingOption: 'stopOnFirstError') ~> sqlTableDestination"
 			]
 		}
 	}
