@@ -45,7 +45,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> nullsremoved",
-				"nullsremoved filter(!isNull(ocean_proximity)) ~> filternulls",
+				"nullsremoved filter(!isNull(total_bedrooms)) ~> filternulls",
 				"filternulls sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
