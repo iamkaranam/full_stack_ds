@@ -1,5 +1,5 @@
 {
-	"name": "Daily Refresh Trigger",
+	"name": "Trigger for Daily Refresh",
 	"properties": {
 		"description": "This trigger runs the data flow every day night at 11:02PM IST",
 		"annotations": [],
@@ -16,7 +16,7 @@
 		"typeProperties": {
 			"recurrence": {
 				"frequency": "Hour",
-				"interval": 24,
+				"interval": 46,
 				"startTime": "2025-06-03T23:00:00",
 				"endTime": "2025-06-06T22:45:00",
 				"timeZone": "India Standard Time"
